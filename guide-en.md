@@ -7,7 +7,7 @@
 [![Ubuntu](https://img.shields.io/badge/Ubuntu-22.04+-E95420?style=flat-square&logo=ubuntu&logoColor=white)](https://ubuntu.com)
 [![Asentum](https://img.shields.io/badge/Asentum-Testnet-6C4DF6?style=flat-square)](https://www.asentum.com)
 [![Chain ID](https://img.shields.io/badge/Chain%20ID-1423-blue?style=flat-square)](https://www.asentum.com/docs/reference/network-parameters)
-[![Release](https://img.shields.io/badge/Validator%20release-0.8.4-green?style=flat-square)](https://explorer.asentum.com/install/validator-release.json)
+[![Release](https://img.shields.io/badge/Validator%20release-0.9.1-green?style=flat-square)](https://explorer.asentum.com/install/validator-release.json)
 [![License: MIT](https://img.shields.io/badge/License-MIT-yellow?style=flat-square)](LICENSE)
 
 [hazennetworksolutions.com](https://hazennetworksolutions.com)
@@ -18,8 +18,8 @@
 
 > **Author:** HazenNetworkSolutions
 > **Network:** Asentum Testnet (Chain ID: `1423` / `0x58f`)
-> **Node software:** `asentum-validator` (VPS installer, release `0.8.4`) / `asentum` CLI
-> **Last Updated:** October 2026
+> **Node software:** `asentum-validator` (VPS installer, release `0.9.1`) / `asentum` CLI
+> **Last Updated:** November 2026
 
 ---
 
@@ -38,7 +38,7 @@
 - [Step 9 — Confirm Active Committee](#step-9--confirm-active-committee)
 - [Monitoring](#monitoring)
 - [Useful Commands](#useful-commands)
-- [Updating the Node (v0.8.4)](#updating-the-node-v084)
+- [Updating the Node (v0.9.1)](#updating-the-node-v091)
 - [Memory / Heap Limit (shared servers)](#memory--heap-limit-shared-servers)
 - [Unbonding](#unbonding)
 - [Slashing Risks](#slashing-risks)
@@ -137,7 +137,7 @@ Paths after install:
 | `/opt/asentum/VERSION` | Installed release |
 | `/etc/systemd/system/asentum-validator.service` | systemd unit |
 
-> ⚠️ The installer (0.8.4) also writes a heap drop-in that gives Node ~70% of the machine's RAM — see [Memory / Heap Limit](#memory--heap-limit-shared-servers).
+> ⚠️ The installer (0.9.1) also writes a heap drop-in that gives Node ~70% of the machine's RAM — see [Memory / Heap Limit](#memory--heap-limit-shared-servers).
 
 Installing with a wallet you already have (moving to a new server): `ASENTUM_IMPORT_KEY_HEX=ask` asks for the hex key with hidden input. Stop the old validator **before** the new one starts — the same key on two servers is a double-sign.
 
@@ -257,9 +257,9 @@ sudo systemctl status asentum-validator
 
 ---
 
-## Updating the Node (v0.8.4)
+## Updating the Node (v0.9.1)
 
-Latest validator release: **`0.8.4`** (published 29 Oct 2026, chain `1423`). Official update flow:
+Latest validator release: **`0.9.1`** (published 7 Nov 2026, chain `1423`). Official update flow:
 
 ```bash
 asentum-validator version
@@ -363,6 +363,8 @@ asentum-validator status
 `resync` downloads a fresh snapshot, stops the service, **moves** the current chain data to `/root/asentum-resync-<timestamp>` (only `blocks state v3 epoch-committee genesis-spec.json liveness-state.json`), keeps your own vote record, and leaves `validator.key` and `.env.testnet` untouched. Delete the old copy once the node is healthy. Doing an update at the same time: `asentum-validator update --resync`.
 
 > ⛔ **Do NOT `rm -rf /opt/asentum/data`.** `validator.key` and `validator.key.hex` live there — delete it and your validator identity is gone. Never copy `data/` (or the key) to another machine and start it: two nodes with one key = double-sign.
+
+**Node stuck at one height right after a new release, logs show `REJECT ... computed != header`** — the node is running old code that computes a different state root and has forked off the network. `resync` alone will not help, because the old code rejects the same block again. Run `asentum-validator update` (new code + snapshot) instead. Example: 0.8.4 nodes got stuck at height 1,200,000 and were fixed by updating to 0.9.1.
 
 **Chain reset / hard fork** — run `asentum-validator update` (it detects the new chain ID / genesis and restores the snapshot).
 
