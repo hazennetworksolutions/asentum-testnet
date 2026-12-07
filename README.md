@@ -18,8 +18,8 @@
 > **Author:** HazenNetworkSolutions
 > **Network:** Asentum Testnet (Chain ID: `1423` / `0x58f`)
 > **Node type:** Consensus validator (bonded full node)
-> **Validator release:** `0.9.1`
-> **Last Updated:** November 2026
+> **Validator release:** `0.9.8`
+> **Last Updated:** December 2026
 
 ---
 
@@ -58,7 +58,7 @@ Asentum: post-quantum (Dilithium3) JavaScript L1. Native coin `ASE` (18 decimals
 | Slashing | Tombstone only (double-sign); no stake burned on testnet today |
 | Signatures | ML-DSA-65 / Dilithium3 |
 
-> ⚠️ Values from the official [Network Parameters](https://www.asentum.com/docs/reference/network-parameters) page (Oct 2026). Never delete `/opt/asentum/data` — `validator.key` lives there; use `asentum-validator resync` for a stuck node. See `guide-en.md` for the v0.9.1 update flow, the heap-limit warning for shared servers, and the source-trust warning on the install scripts.
+> ⚠️ Values from the official [Network Parameters](https://www.asentum.com/docs/reference/network-parameters) page (Oct 2026). Never delete `/opt/asentum/data` — `validator.key` lives there; use `asentum-validator resync` for a stuck node. See `guide-en.md` for the v0.9.8 update flow, the heap-limit warning for shared servers, and the source-trust warning on the install scripts.
 
 ---
 
